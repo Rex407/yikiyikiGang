@@ -1,0 +1,29 @@
+@page "/order/complete"
+@inject OrderService Orders
+
+<PageTitle>Order received · YIKI YIKI GANG</PageTitle>
+
+<section class="page">
+    @if (Orders.Completed is null)
+    {
+        <p class="empty">No recent order.</p>
+        <a class="btn" href="shop">GO TO SHOP</a>
+    }
+    else
+    {
+        var o = Orders.Completed;
+        <h2>ORDER RECEIVED</h2>
+        <div class="done">
+            <h1 style="font-size:44px">THANK YOU, <em style="display:inline">@o.Name.Split(' ')[0].ToUpper()</em>.</h1>
+            <div class="sum">
+                <div class="srow"><span>Order number</span><b>@o.Number</b></div>
+                <div class="srow"><span>Paid with</span><b>@(o.Method == PayMethod.Airtel ? "Airtel Money" : "TNM Mpamba")</b></div>
+                <div class="srow"><span>Amount</span><b>@Money.Fmt(o.Total)</b></div>
+                <div class="srow"><span>Transaction ID</span><b>@o.TransactionId</b></div>
+                <div class="srow"><span>Status</span><b>@o.Status</b></div>
+            </div>
+            <p class="lead">We will confirm your payment and contact you on @o.Phone about delivery.</p>
+            <a class="btn" href="shop">KEEP SHOPPING</a>
+        </div>
+    }
+</section>

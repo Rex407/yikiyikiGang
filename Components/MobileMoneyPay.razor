@@ -1,0 +1,56 @@
+@inject OrderService Orders
+@inject CartService Cart
+@inject NavigationManager Nav
+
+@if (Orders.Current is null)
+{
+    <section class="page">
+        <p class="empty">No order in progress.</p>
+        <a class="btn" href="checkout">BACK TO CHECKOUT</a>
+    </section>
+}
+else
+{
+    var o = Orders.Current;
+    <section class="page @(Method == PayMethod.Airtel ? "pay-airtel" : "pay-mpamba")">
+        <h2>PAY WITH @Name.ToUpper()</h2>
+        <div class="co">
+            <div>
+                <div class="paybadge">@Name</div>
+                <ol class="steps">
+                    <li>Open <b>@Name</b> on your phone.</li>
+                    <li>Send <b>@Money.Fmt(o.Total)</b> to <b>@Number</b> (YIKI YIKI GANG).</li>
+                    <li>Use <b>@o.Number</b> as the reference if it asks for one.</li>
+                    <li>Enter your number and the transaction ID from the confirmation message below.</li>
+                </ol>
+                <input class="field" placeholder="Number you paid from" @bind="payer" @bind:event="oninput" />
+                <input class="field" placeholder="Transaction ID" @bind="txn" @bind:event="oninput" />
+                @if (error != "") { <p class="err">@error</p> }
+                <button class="btn solid" @onclick="Confirm">I HAVE PAID</button>
+                <a class="back" href="checkout">← Change payment method</a>
+            </div>
+            <aside class="sum">
+                <h3>ORDER @o.Number</h3>
+                @foreach (var l in o.Lines) { <div class="srow"><span>@l.Qty × @l.Name</span><span>@Money.Fmt(l.Price * l.Qty)</span></div> }
+                <div class="srow tot"><span>TOTAL</span><span>@Money.Fmt(o.Total)</span></div>
+            </aside>
+        </div>
+    </section>
+}
+
+@code {
+    [Parameter, EditorRequired] public PayMethod Method { get; set; }
+    private string payer = "", txn = "", error = "";
+
+    private string Name => Method == PayMethod.Airtel ? "Airtel Money" : "TNM Mpamba";
+    private string Number => Method == PayMethod.Airtel ? PaymentConfig.AirtelNumber : PaymentConfig.MpambaNumber;
+
+    private async Task Confirm()
+    {
+        if (!Check.Phone(payer)) { error = "Enter the phone number you paid from."; return; }
+        if (txn.Trim().Length < 6) { error = "Enter the transaction ID from your confirmation message."; return; }
+        Orders.Complete(Orders.Current!, payer.Trim(), txn.Trim());
+        await Cart.ClearAsync();
+        Nav.NavigateTo("order/complete");
+    }
+}

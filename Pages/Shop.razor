@@ -1,0 +1,26 @@
+@page "/shop"
+<PageTitle>Shop – YIKI YIKI GANG</PageTitle>
+
+<section class="page">
+    <h2>THE COLLECTION</h2>
+    <div class="tools">
+        <div class="chips">
+            @foreach (var c in Catalog.Categories)
+            {
+                <button class="chip @(c == cat ? "on" : "")" @onclick="() => cat = c">@c.ToUpper()</button>
+            }
+        </div>
+        <input class="search" type="search" placeholder="Search products…" aria-label="Search products" @bind="query" @bind:event="oninput" />
+    </div>
+    <div class="grid">
+        @foreach (var p in Filtered) { <ProductCard Item="p" /> }
+    </div>
+    @if (!Filtered.Any()) { <div class="empty">No products match your search.</div> }
+</section>
+
+@code {
+    private string cat = "All", query = "";
+    private IEnumerable<Product> Filtered => Catalog.All.Where(p =>
+        (cat == "All" || p.Category == cat) &&
+        p.Name.Contains(query.Trim(), StringComparison.OrdinalIgnoreCase));
+}
