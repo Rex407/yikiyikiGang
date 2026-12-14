@@ -33,10 +33,6 @@ build_property.EnableCodeStyleSeverity =
 build_metadata.AdditionalFiles.TargetPath = QXBwLnJhem9y
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Users/Rexka/OneDrive/Documents/YikiYikiGang/Components/MobileMoneyPay.razor]
-build_metadata.AdditionalFiles.TargetPath = Q29tcG9uZW50c1xNb2JpbGVNb25leVBheS5yYXpvcg==
-build_metadata.AdditionalFiles.CssScope = 
-
 [C:/Users/Rexka/OneDrive/Documents/YikiYikiGang/Components/Newsletter.razor]
 build_metadata.AdditionalFiles.TargetPath = Q29tcG9uZW50c1xOZXdzbGV0dGVyLnJhem9y
 build_metadata.AdditionalFiles.CssScope = 
@@ -71,10 +67,6 @@ build_metadata.AdditionalFiles.CssScope =
 
 [C:/Users/Rexka/OneDrive/Documents/YikiYikiGang/Pages/Home.razor]
 build_metadata.AdditionalFiles.TargetPath = UGFnZXNcSG9tZS5yYXpvcg==
-build_metadata.AdditionalFiles.CssScope = 
-
-[C:/Users/Rexka/OneDrive/Documents/YikiYikiGang/Pages/OrderComplete.razor]
-build_metadata.AdditionalFiles.TargetPath = UGFnZXNcT3JkZXJDb21wbGV0ZS5yYXpvcg==
 build_metadata.AdditionalFiles.CssScope = 
 
 [C:/Users/Rexka/OneDrive/Documents/YikiYikiGang/Pages/PayAirtel.razor]
