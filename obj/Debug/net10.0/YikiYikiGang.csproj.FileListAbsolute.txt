@@ -1074,3 +1074,4 @@ C:\Users\Rexka\OneDrive\Documents\YikiYikiGang\obj\Debug\net10.0\YikiYikiGang.dl
 C:\Users\Rexka\OneDrive\Documents\YikiYikiGang\obj\Debug\net10.0\refint\YikiYikiGang.dll
 C:\Users\Rexka\OneDrive\Documents\YikiYikiGang\obj\Debug\net10.0\YikiYikiGang.pdb
 C:\Users\Rexka\OneDrive\Documents\YikiYikiGang\obj\Debug\net10.0\ref\YikiYikiGang.dll
+C:\Users\Rexka\OneDrive\Documents\YikiYikiGang\obj\Debug\net10.0\YikiYikiGang.sourcelink.json

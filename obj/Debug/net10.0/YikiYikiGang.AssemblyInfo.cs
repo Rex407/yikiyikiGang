@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("YikiYikiGang")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+8774636302eb17e34ff551540d770d7c85a87c50")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+f9ca1c6d9cb72976b7addbf6a433740998ce8518")]
 [assembly: System.Reflection.AssemblyProductAttribute("YikiYikiGang")]
 [assembly: System.Reflection.AssemblyTitleAttribute("YikiYikiGang")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
